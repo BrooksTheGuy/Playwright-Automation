@@ -5,19 +5,19 @@ pool:
   name: Default
 
 steps:
-
-# 1️⃣ Check Maven
-- script: mvn -v
-  displayName: 'Check Maven'
-
-# 2️⃣ Run tests
 - script: mvn clean test
   displayName: 'Run Playwright Tests'
 
-# 3️⃣ Publish results (MUST be after tests)
 - task: PublishTestResults@2
   displayName: 'Publish Test Results'
   inputs:
     testResultsFormat: 'JUnit'
     testResultsFiles: '**/target/surefire-reports/TEST-*.xml'
     failTaskOnFailedTests: true
+
+- task: PublishPipelineArtifact@1
+  displayName: 'Publish Playwright Artifacts'
+  inputs:
+    targetPath: 'test-results'
+    artifact: 'playwright-artifacts'
+    publishLocation: 'pipeline'
