@@ -18,7 +18,11 @@ public class ASimplePlaywrightTest {
 
 
     @BeforeAll
-    void setup() {
+    void setup() throws IOException {
+
+        // ✅ create folder FIRST
+        Files.createDirectories(Paths.get("test-results/videos"));
+
         playwright = Playwright.create();
 
         browser = playwright.chromium().launch(
@@ -31,8 +35,10 @@ public class ASimplePlaywrightTest {
                 new Browser.NewContextOptions()
                         .setRecordVideoDir(Paths.get("test-results/videos"))
         );
+
         page = context.newPage();
     }
+
 
     @AfterAll
     void teardown() {
@@ -43,7 +49,6 @@ public class ASimplePlaywrightTest {
 
     @Test
     void shouldShowThePageTitle() throws IOException {
-        Files.createDirectories(Paths.get("test-results/videos"));
 
 
         page.navigate("https://practicesoftwaretesting.com");
@@ -53,7 +58,6 @@ public class ASimplePlaywrightTest {
 
     @Test
     void shouldSearchByKeyword() throws IOException {
-        Files.createDirectories(Paths.get("test-results/videos"));
 
         page.navigate("https://practicesoftwaretesting.com");
         page.locator("[placeholder='Search']").fill("Pliers");
