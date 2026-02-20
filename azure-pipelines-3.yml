@@ -1,0 +1,12 @@
+trigger:
+- main
+
+pool:
+  name: 'Mac Agent Pool'
+
+steps:
+- script: mvn -v
+  displayName: 'Check Maven'
+
+- script: mvn clean test
+  displayName: 'Run Playwright Tests'
