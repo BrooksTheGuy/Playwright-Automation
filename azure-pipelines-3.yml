@@ -2,7 +2,7 @@ trigger:
 - main
 
 pool:
-  name: Mac Agent Pool   # your self-hosted pool
+  name: Default
 
 steps:
 
