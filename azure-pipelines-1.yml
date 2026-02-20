@@ -1,0 +1,14 @@
+trigger:
+- main
+
+pool:
+  name: Mac Agent Pool
+
+steps:
+- task: UseJavaVersion@1
+  inputs:
+    versionSpec: '17'
+    architecture: 'arm64'
+
+- script: mvn -B clean test
+  displayName: 'Run Playwright Tests'
