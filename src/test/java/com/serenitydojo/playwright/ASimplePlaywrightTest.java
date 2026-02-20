@@ -3,6 +3,9 @@ package com.serenitydojo.playwright;
 import com.microsoft.playwright.*;
 import org.junit.jupiter.api.*;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.Arrays;
 
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
@@ -12,6 +15,7 @@ public class ASimplePlaywrightTest {
     Browser browser;
     BrowserContext context;
     Page page;
+
 
     @BeforeAll
     void setup() {
@@ -23,7 +27,10 @@ public class ASimplePlaywrightTest {
                         .setArgs(Arrays.asList("--no-sandbox", "--no-notifications"))
         );
 
-        context = browser.newContext();
+        context = browser.newContext(
+                new Browser.NewContextOptions()
+                        .setRecordVideoDir(Paths.get("test-results/videos"))
+        );
         page = context.newPage();
     }
 
@@ -35,14 +42,19 @@ public class ASimplePlaywrightTest {
     }
 
     @Test
-    void shouldShowThePageTitle() {
+    void shouldShowThePageTitle() throws IOException {
+        Files.createDirectories(Paths.get("test-results/videos"));
+
+
         page.navigate("https://practicesoftwaretesting.com");
         String title = page.title();
         Assertions.assertTrue(title.contains("Practice Software Testing"));
     }
 
     @Test
-    void shouldSearchByKeyword() {
+    void shouldSearchByKeyword() throws IOException {
+        Files.createDirectories(Paths.get("test-results/videos"));
+
         page.navigate("https://practicesoftwaretesting.com");
         page.locator("[placeholder='Search']").fill("Pliers");
         page.locator("button:has-text('Search')").click();
