@@ -5,10 +5,11 @@ pool:
   vmImage: 'ubuntu-latest'
 
 steps:
-- task: UseJavaVersion@1
-  inputs:
-    versionSpec: '17'
-    architecture: 'x64'
+- script: |
+    echo "Java version:"
+    java -version
+    mvn -v
+  displayName: 'Verify Java and Maven'
 
 - script: mvn -B clean test
   displayName: 'Run Playwright Tests'
