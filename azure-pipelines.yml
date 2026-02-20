@@ -11,7 +11,7 @@ steps:
     mvn -v
   displayName: 'Verify Java and Maven'
 
-- script: mvn -B clean test
+- script: mvn -B clean test -Dplaywright.cli.install=true
   displayName: 'Run Playwright Tests'
 
 - task: PublishTestResults@2
