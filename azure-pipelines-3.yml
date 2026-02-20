@@ -8,5 +8,13 @@ steps:
 - script: mvn -v
   displayName: 'Check Maven'
 
+  
+- task: PublishTestResults@2
+  displayName: 'Publish Test Results'
+  inputs:
+    testResultsFormat: 'JUnit'
+    testResultsFiles: '**/target/surefire-reports/TEST-*.xml'
+    failTaskOnFailedTests: true
+    
 - script: mvn clean test
   displayName: 'Run Playwright Tests'
