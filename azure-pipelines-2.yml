@@ -1,0 +1,12 @@
+trigger:
+- main
+
+pool:
+  name: Mac Agent Pool
+
+steps:
+- script: java -version
+  displayName: 'Verify Java'
+
+- script: mvn -B clean test
+  displayName: 'Run Playwright Tests'
