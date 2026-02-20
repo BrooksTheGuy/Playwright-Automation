@@ -15,9 +15,11 @@ steps:
     testResultsFiles: '**/target/surefire-reports/TEST-*.xml'
     failTaskOnFailedTests: true
 
+
 - task: PublishPipelineArtifact@1
   displayName: 'Publish Playwright Artifacts'
+  condition: always()
   inputs:
-    targetPath: 'test-results'
+    targetPath: '$(System.DefaultWorkingDirectory)/test-results'
     artifact: 'playwright-artifacts'
     publishLocation: 'pipeline'
