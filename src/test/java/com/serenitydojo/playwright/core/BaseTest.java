@@ -71,17 +71,19 @@ public class BaseTest {
 
         // 🔥 stop tracing first (if enabled)
         if (ConfigManager.getBoolean("trace.enabled")) {
-            try {
-                String safeName = testInfo.getDisplayName()
-                        .replaceAll("[^a-zA-Z0-9]", "_");
 
-                context.tracing().stop(
-                        new Tracing.StopOptions()
-                                .setPath(Paths.get("test-results/traces/" + safeName + ".zip"))
-                );
-            } catch (Exception ignored) {
-                context.tracing().stop();
-            }
+            String safeName = testInfo.getDisplayName()
+                    .replaceAll("[^a-zA-Z0-9]", "_");
+
+            String timestamp = String.valueOf(System.currentTimeMillis());
+
+            Path tracePath = Paths.get(
+                    "test-results/traces/" + safeName + "_" + timestamp + ".zip"
+            );
+
+            context.tracing().stop(
+                    new Tracing.StopOptions().setPath(tracePath)
+            );
         }
 
         // ⚠️ THIS finalizes the video
