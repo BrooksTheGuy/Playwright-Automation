@@ -71,7 +71,7 @@ public class ASimplePlaywrightTest {
 
         // 🔥 THIS makes it appear in Azure Attachments tab
         System.out.println(
-                "##vso[task.addattachment type=Distributedtask.Core.Summary;name="
+                "##vso[task.addattachment type=Distributedtask.Core.Attachment;name="
                         + safeName + ";]" + target.toAbsolutePath()
         );
     }
