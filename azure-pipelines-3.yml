@@ -1,22 +1,29 @@
 trigger:
-- main
+  - main
 
 pool:
   name: Default
 
 steps:
 # ===============================
-# 🧪 Run Tests
+# 🧹 Clean previous results (prevents artifact buildup)
 # ===============================
-- script: mvn clean test
+- script: |
+    rm -rf test-results || true
+  displayName: 'Clean previous test results'
+
+# ===============================
+# 🧪 Run Playwright Tests
+# ===============================
+- script: mvn clean test -Denv=qa
   displayName: 'Run Playwright Tests'
 
 # ===============================
-# 📊 Publish JUnit Results (per-test visibility)
+# 📊 Publish JUnit Results
 # ===============================
 - task: PublishTestResults@2
   displayName: 'Publish Test Results'
-  condition: always()   # 🔥 ensures results publish even if tests fail
+  condition: always()
   inputs:
     testResultsFormat: 'JUnit'
     testResultsFiles: '**/target/surefire-reports/TEST-*.xml'
@@ -26,7 +33,7 @@ steps:
     testRunTitle: 'Playwright JUnit Results'
 
 # ===============================
-# 🎥 Publish Videos & Artifacts
+# 🎥 Publish Playwright Artifacts
 # ===============================
 - task: PublishPipelineArtifact@1
   displayName: 'Publish Playwright Artifacts'
