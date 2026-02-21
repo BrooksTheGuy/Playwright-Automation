@@ -44,7 +44,12 @@ public class BaseTest {
                         .setRecordVideoDir(Paths.get("test-results/videos"))
         );
 
+        context.setDefaultTimeout(ConfigManager.getInt("timeout"));
+        context.setDefaultNavigationTimeout(ConfigManager.getInt("timeout"));
+
         page = context.newPage();
+
+
     }
 
     // ================================
