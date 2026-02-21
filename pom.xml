@@ -3,6 +3,7 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>org.example</groupId>
@@ -47,19 +48,22 @@
                 <version>3.2.5</version>
 
                 <configuration>
-                    <!-- 🔁 retry failed tests once -->
+                    <!-- retry safety -->
                     <rerunFailingTestsCount>1</rerunFailingTestsCount>
 
-                    <!-- ✅ ensure JUnit 5 is used properly -->
+                    <!-- JUnit 5 compatibility -->
                     <useModulePath>false</useModulePath>
 
-                    <!-- (future-ready) -->
+                    <!-- 🔥 PARALLEL EXECUTION -->
+                    <parallel>methods</parallel>
+                    <threadCount>3</threadCount>
+
                     <includes>
                         <include>**/*Test.java</include>
                     </includes>
-                </configuration>
-            </plugin>
+                </configuration>            </plugin>
         </plugins>
     </build>
+
 
 </project>

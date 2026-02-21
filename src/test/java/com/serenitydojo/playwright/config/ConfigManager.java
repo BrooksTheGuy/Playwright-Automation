@@ -8,18 +8,26 @@ public class ConfigManager {
     private static final Properties properties = new Properties();
 
     static {
+        String env = System.getProperty("env", "int"); // default = int
+        String fileName = "config-" + env + ".properties";
+
         try (InputStream input = ConfigManager.class
                 .getClassLoader()
-                .getResourceAsStream("config.properties")) {
+                .getResourceAsStream(fileName)) {
 
             if (input == null) {
-                throw new RuntimeException("config.properties not found");
+                throw new RuntimeException(fileName + " not found in resources");
             }
 
             properties.load(input);
 
+            System.out.println("=================================");
+            System.out.println("Running tests on ENV: " + env);
+            System.out.println("Loaded config file: " + fileName);
+            System.out.println("=================================");
+
         } catch (Exception e) {
-            throw new RuntimeException("Failed to load config.properties", e);
+            throw new RuntimeException("Failed to load " + fileName, e);
         }
     }
 

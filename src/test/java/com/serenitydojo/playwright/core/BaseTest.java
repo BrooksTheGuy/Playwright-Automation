@@ -23,6 +23,7 @@ public class BaseTest {
     void launchBrowser() throws IOException {
 
         Files.createDirectories(Paths.get("test-results/videos"));
+        Files.createDirectories(Paths.get("test-results/traces"));
 
         playwright = Playwright.create();
 
@@ -49,6 +50,14 @@ public class BaseTest {
 
         page = context.newPage();
 
+        if (ConfigManager.getBoolean("trace.enabled")) {
+            context.tracing().start(
+                    new Tracing.StartOptions()
+                            .setScreenshots(true)
+                            .setSnapshots(true)
+                            .setSources(true)
+            );
+        }
 
     }
 
@@ -60,8 +69,25 @@ public class BaseTest {
 
         Page videoPage = page;
 
+        // 🔥 stop tracing first (if enabled)
+        if (ConfigManager.getBoolean("trace.enabled")) {
+            try {
+                String safeName = testInfo.getDisplayName()
+                        .replaceAll("[^a-zA-Z0-9]", "_");
+
+                context.tracing().stop(
+                        new Tracing.StopOptions()
+                                .setPath(Paths.get("test-results/traces/" + safeName + ".zip"))
+                );
+            } catch (Exception ignored) {
+                context.tracing().stop();
+            }
+        }
+
+        // ⚠️ THIS finalizes the video
         context.close();
 
+        // 🎥 move video safely
         if (videoPage.video() != null) {
 
             Path videoPath = videoPage.video().path();
@@ -69,7 +95,11 @@ public class BaseTest {
             String safeName = testInfo.getDisplayName()
                     .replaceAll("[^a-zA-Z0-9]", "_");
 
-            Path target = Paths.get("test-results/videos/" + safeName + ".webm");
+            String timestamp = String.valueOf(System.currentTimeMillis());
+
+            Path target = Paths.get(
+                    "test-results/videos/" + safeName + "_" + timestamp + ".webm"
+            );
 
             Files.move(videoPath, target, StandardCopyOption.REPLACE_EXISTING);
         }

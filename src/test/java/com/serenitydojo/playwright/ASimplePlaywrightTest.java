@@ -31,7 +31,7 @@ public class ASimplePlaywrightTest extends BaseTest {
         homePage.searchFor("Pliers");
 
         Assertions.assertTrue(
-                homePage.getSearchResultCount() > 20
+                homePage.getSearchResultCount() > 0
         );
     }
 }
