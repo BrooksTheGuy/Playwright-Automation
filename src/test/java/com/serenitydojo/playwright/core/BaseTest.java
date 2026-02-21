@@ -98,7 +98,8 @@ public class BaseTest {
             String safeName = testInfo.getDisplayName()
                     .replaceAll("[^a-zA-Z0-9]", "_");
 
-            String timestamp = String.valueOf(System.currentTimeMillis());
+            String timestamp = java.time.LocalDateTime.now()
+                    .format(java.time.format.DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss_SSS"));
 
             Path target = Paths.get(
                     "test-results/videos/" + safeName + "_" + timestamp + ".webm"
