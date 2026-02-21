@@ -5,17 +5,29 @@ pool:
   name: Default
 
 steps:
+# ===============================
+# 🧪 Run Tests
+# ===============================
 - script: mvn clean test
   displayName: 'Run Playwright Tests'
 
+# ===============================
+# 📊 Publish JUnit Results (per-test visibility)
+# ===============================
 - task: PublishTestResults@2
   displayName: 'Publish Test Results'
+  condition: always()   # 🔥 ensures results publish even if tests fail
   inputs:
     testResultsFormat: 'JUnit'
     testResultsFiles: '**/target/surefire-reports/TEST-*.xml'
+    searchFolder: '$(System.DefaultWorkingDirectory)'
+    mergeTestResults: true
     failTaskOnFailedTests: true
+    testRunTitle: 'Playwright JUnit Results'
 
-
+# ===============================
+# 🎥 Publish Videos & Artifacts
+# ===============================
 - task: PublishPipelineArtifact@1
   displayName: 'Publish Playwright Artifacts'
   condition: always()
