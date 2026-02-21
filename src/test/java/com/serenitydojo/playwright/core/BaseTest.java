@@ -75,7 +75,8 @@ public class BaseTest {
             String safeName = testInfo.getDisplayName()
                     .replaceAll("[^a-zA-Z0-9]", "_");
 
-            String timestamp = String.valueOf(System.currentTimeMillis());
+            String timestamp = java.time.LocalDateTime.now()
+                    .format(java.time.format.DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss"));
 
             Path tracePath = Paths.get(
                     "test-results/traces/" + safeName + "_" + timestamp + ".zip"
