@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 public class ASimplePlaywrightTest extends BaseTest {
 
     @Test
-    @Tag("smoke")
+    @Tag("regression")
     void shouldShowThePageTitle() {
 
         HomePage homePage = new HomePage(getPage());
