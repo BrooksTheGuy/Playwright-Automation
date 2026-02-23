@@ -13,7 +13,7 @@ public class ASimplePlaywrightTest extends BaseTest {
     @Tag("smoke")
     void shouldShowThePageTitle() {
 
-        HomePage homePage = new HomePage(page);
+        HomePage homePage = new HomePage(getPage());
         homePage.navigateTo(ConfigManager.get("base.url"));
 
         Assertions.assertTrue(
@@ -25,7 +25,7 @@ public class ASimplePlaywrightTest extends BaseTest {
     @Tag("regression")
     void shouldSearchByKeyword() {
 
-        HomePage homePage = new HomePage(page);
+        HomePage homePage = new HomePage(getPage());
         homePage.navigateTo(ConfigManager.get("base.url"));
 
         homePage.searchFor("Pliers");

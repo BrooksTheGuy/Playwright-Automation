@@ -1,6 +1,5 @@
 package com.serenitydojo.playwright.pages;
 
-import com.microsoft.playwright.options.LoadState;
 import com.microsoft.playwright.Page;
 
 public class HomePage {
@@ -8,7 +7,7 @@ public class HomePage {
     private final Page page;
 
     // ================================
-    // 🔐 Locators (single source of truth)
+    // 🔐 Locators (enterprise-safe)
     // ================================
     private final String searchInput = "[placeholder='Search']";
     private final String searchButton = "button:has-text('Search')";
@@ -23,14 +22,16 @@ public class HomePage {
     // ================================
     public void navigateTo(String url) {
         page.navigate(url);
-        page.waitForLoadState(LoadState.NETWORKIDLE);
+
+        // ✅ rely on Playwright auto-wait + stable element
+        page.locator(searchInput).waitFor();
     }
 
     public void searchFor(String keyword) {
         page.locator(searchInput).fill(keyword);
         page.locator(searchButton).click();
 
-        // wait specifically for results, not just network
+        // ✅ wait for real business signal
         page.locator(productCards).first().waitFor();
     }
 
