@@ -21,6 +21,7 @@ public class ASimplePlaywrightTest extends BaseTest {
         );
     }
 
+    //adding a comment
     @Test
     @Tag("regression")
     void shouldSearchByKeyword() {
@@ -31,7 +32,7 @@ public class ASimplePlaywrightTest extends BaseTest {
         homePage.searchFor("Pliers");
 
         Assertions.assertTrue(
-                homePage.getSearchResultCount() > 0
+                homePage.getSearchResultCount() > 10
         );
     }
 }
